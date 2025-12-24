@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            background: #16213e;
+            border: 3px solid #c77dff;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(199, 125, 255, 0.4);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #e0aaff;
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(224, 170, 255, 0.5);
+        }
+
+        .subtitle {
+            color: #9d9d9d;
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .scrolling-text {
+            display: inline-block;
+            animation: scroll-left 10s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .counter {
+            color: #e0aaff;
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #c77dff 0%, #e0aaff 100%);
+            color: #1a1a2e;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'VT323', monospace;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(199, 125, 255, 0.6);
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(199, 125, 255, 0.9);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        .btn-secondary.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* Modal untuk input nama */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #16213e;
+            border: 3px solid #c77dff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(199, 125, 255, 0.6);
+        }
+
+        .modal h2 {
+            color: #e0aaff;
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .modal p {
+            color: #9d9d9d;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #1a1a2e;
+            border: 2px solid #c77dff;
+            border-radius: 10px;
+            color: #e0aaff;
+            font-size: 20px;
+            font-family: 'VT323', monospace;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input::placeholder {
+            color: #666;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .gallery.active {
+            display: block;
+        }
+
+        .gallery-title {
+            color: #e0aaff;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .image-item {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #1a1a2e;
+            border: 2px solid #c77dff;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .image-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(199, 125, 255, 0.8);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #c77dff 0%, #e0aaff 100%);
+            opacity: 0.3;
+        }
+
+        .message-box {
+            background: #1a1a2e;
+            border: 2px dashed #c77dff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .message-box h3 {
+            color: #e0aaff;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .message-box p {
+            color: #9d9d9d;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .success-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        /* Final modal */
+        .final-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .final-modal.active {
+            display: flex;
+        }
+
+        .final-content {
+            background: #fff;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .final-content h2 {
+            color: #1a1a2e;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .final-content p {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .final-button {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        /* Date invitation */
+        .date-modal {
+            display: none;
+        }
+
+        .date-modal.active {
+            display: flex;
+        }
+
+        .date-modal .modal-content {
+            animation: slideDown 0.5s ease;
+        }
+
+        .date-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen 1: Main Question -->
+    <div class="container" id="screen1">
+        <h1>JANGAN SOK SIBUK, TAP INI AJA 7 KALI</h1>
+        <p class="subtitle">se pengen itu di peluk gw?</p>
+        
+        <div class="counter">
+            MAU DIPELUK BERAPA KALI: <span id="tapCount">0</span>
+        </div>
+
+        <div class="button-container">
+            <button id="btnPrimary" onclick="handlePrimaryClick()">
+                AMBIL PROMO (pelukan) MU SEKARANG
+            </button>
+            <button id="btnSecondary" class="btn-secondary" onclick="handleSecondaryClick()">
+                JANGAN SAMPAI PROMO (pelukan) DIAMBIL ORANG
+            </button>
+        </div>
+
+        <p class="footer">by nasmi debugging</p>
+    </div>
+
+    <!-- Modal: Input Nama -->
+    <div class="modal" id="modalNama">
+        <div class="modal-content">
+            <h2>pacarku siapa sih namannya kalau boleh tau</h2>
+            <p>HALO SAYANG</p>
+            <input type="text" id="inputNama" placeholder="UDAH SIAP AMBIL PROMO (pelukan)">
+            <button onclick="submitNama()">ENTER</button>
+        </div>
+    </div>
+
+    <!-- Gallery Screen -->
+    <div class="modal" id="galleryScreen">
+        <div class="modal-content" style="max-width: 700px;">
+            <h2 class="gallery-title">CTA = CALL TO AFFECTION</h2>
+            
+            <div class="image-grid">
+                <div class="image-item">
+                    <div class="image-placeholder"></div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder"></div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder"></div>
+                </div>
+                <div class="image-item">
+                    <div class="image-placeholder"></div>
+                </div>
+            </div>
+
+            <div class="message-box">
+                <h3>Suka nggak sama final CTA hasil lembur kita?</h3>
+                <p>Hi</p>
+                <p>Kalau suka, boleh kali luangin waktu buat pilih salah satu foto kita disana :p</p>
+            </div>
+
+            <div class="success-emoji">🎉</div>
+            <p style="color: #f39c12; font-size: 20px; margin-top: 10px;">Berhasil menyelesaikan successfully</p>
+
+            <button onclick="showDateInvitation()" style="margin-top: 20px;">LANJUT</button>
+        </div>
+    </div>
+
+    <!-- Date Invitation -->
+    <div class="modal date-modal" id="dateModal">
+        <div class="modal-content">
+            <div class="date-icon">🍽️</div>
+            <h2>Date Invitation</h2>
+            <p style="color: #9d9d9d; font-size: 20px; margin-bottom: 20px;">
+                Cie, tepat sasaran nih ngambil pilihannya :p
+            </p>
+            <p style="color: #9d9d9d; font-size: 20px; margin-bottom: 30px;">
+                Kalau begini kan, terpaksa deh harus makan bareng dan ngerawat abel bareng aku. Gimana? Setuju, kan?
+            </p>
+            <button onclick="acceptDate()">MANA BISA NOLAK #MANAPATEN</button>
+        </div>
+    </div>
+
+    <!-- Final Modal -->
+    <div class="final-modal" id="finalModal">
+        <div class="final-content">
+            <h2>Halaman pada "https://final-drivecta.github.io" menyatakan:</h2>
+            <p>HAHAHA OKAY! KITA KE KFC YA NANTI SAMA ABEL</p>
+            <button class="final-button" onclick="closeFinal()">OKE</button>
+        </div>
+    </div>
+
+    <script>
+        let tapCount = 0;
+        let userName = '';
+
+        function handlePrimaryClick() {
+            tapCount++;
+            document.getElementById('tapCount').textContent = tapCount;
+
+            if (tapCount >= 7) {
+                document.getElementById('btnSecondary').classList.add('show');
+            }
+        }
+
+        function handleSecondaryClick() {
+            document.getElementById('screen1').style.display = 'none';
+            document.getElementById('modalNama').classList.add('active');
+        }
+
+        function submitNama() {
+            userName = document.getElementById('inputNama').value;
+            if (userName.trim() === '') {
+                alert('Isi dulu dong namanya! 😊');
+                return;
+            }
+            
+            document.getElementById('modalNama').classList.remove('active');
+            document.getElementById('galleryScreen').classList.add('active');
+        }
+
+        function showDateInvitation() {
+            document.getElementById('galleryScreen').classList.remove('active');
+            document.getElementById('dateModal').classList.add('active');
+        }
+
+        function acceptDate() {
+            document.getElementById('dateModal').classList.remove('active');
+            document.getElementById('finalModal').classList.add('active');
+        }
+
+        function closeFinal() {
+            document.getElementById('finalModal').classList.remove('active');
+            // Reset everything
+            tapCount = 0;
+            document.getElementById('tapCount').textContent = '0';
+            document.getElementById('btnSecondary').classList.remove('show');
+            document.getElementById('screen1').style.display = 'block';
+            document.getElementById('inputNama').value = '';
+        }
+
+        // Prevent right click (optional)
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
